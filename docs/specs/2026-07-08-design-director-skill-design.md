@@ -92,17 +92,18 @@
     └── cinematic-scrolltelling.md   # 플레이북 1호
 ```
 
-**협업 원칙: 있으면 위임, 없으면 폴백. 발견은 런타임에(스킬 목록·ToolSearch).**
+**협업 원칙: 스킬은 단독으로 완결된다(기본 경로만으로 전 단계 수행 가능).
+외부 스킬·MCP는 선택적 강화 — 명확한 이점이 있는 조건에서만 사용하고, 없거나 실패해도 기본 경로로 진행.**
 
-| 단계 | 있으면 사용 (스킬·MCP) | 없을 때 폴백 |
+| 단계 | 기본 (단독 동작) | 선택적 강화 (사용 조건) |
 |---|---|---|
-| P0 시각 비교 | design-shotgun | AskUserQuestion 프리뷰 |
-| P0 레퍼런스 수집 | 브라우저 자동화 MCP(Playwright·chrome-devtools) 스크린샷 | WebFetch + 헤드리스 CDP 스크립트 |
-| P1 정량 추출 | Figma MCP(디자인 파일) · 브라우저 MCP(계산된 CSS) | 레퍼런스 CSS 직접 fetch |
-| P3 표면 크래프트 | frontend-design (Anthropic) | 요약 규율 내장 |
-| P3 구현 문법 | context7 (라이브러리 최신 문서) | 웹 검색 |
-| P4·P5 검증 | 브라우저 자동화 MCP 스크린샷·측정 | CDP 스크립트 (요점: principles.md) |
-| P5 ceiling critique | impeccable critique | 스크린샷 순회 + 체크리스트 |
+| P0 시각 비교 | AskUserQuestion 프리뷰 | design-shotgun — 시안 다수를 시각 보드로 비교할 때 |
+| P0 레퍼런스 수집 | WebFetch + 헤드리스 스크린샷 스크립트 | 브라우저 자동화 MCP — 동적 페이지·로그인 필요 시 |
+| P1 정량 추출 | 레퍼런스 CSS 직접 fetch | Figma MCP — 원본이 Figma 파일일 때 |
+| P3 표면 크래프트 | 핵심 규율 요약 내장 | frontend-design 스킬 — 설치돼 있으면 권장(검증된 자산) |
+| P3 구현 문법 | 자체 지식 + 웹 검색 | context7 — 최신 API 확인이 필요할 때 |
+| P4·P5 검증 | CDP 스크립트 (요점: principles.md) | 브라우저 자동화 MCP — CDP 직접 제어가 막힌 환경 |
+| P5 ceiling critique | 스크린샷 순회 + 체크리스트 | impeccable critique — dual-agent 격리 검사가 필요할 때 |
 
 ## 7. 효과 검증
 
