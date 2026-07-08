@@ -109,6 +109,8 @@
     └── cinematic-scrolltelling.md   # 플레이북 1호
 ```
 
+**작성 언어: 스킬 파일 전체 영어** (2026-07-08 사용자 지시). 예외 — description의 한글 트리거 키워드, translation-log의 한국어 감각어 발화 예문(영문 주석 병기).
+
 ### 발동 (트리거)
 
 - description이 유일한 발동 채널 (시작 시 name+description만 로드됨). 3인칭·구체 키워드·약간 pushy(스킬은 과소 발동 경향).
