@@ -1,6 +1,6 @@
 # design-director 스킬 — 설계 스펙
 
-> 2026-07-08 · v1.1 · 원료: docs/DESIGN-WORKFLOW-GENERIC.md
+> 2026-07-08 · v1.2 · 원료: docs/DESIGN-WORKFLOW-GENERIC.md
 > ※ 목적·근거 서술은 이 스펙 전용. SKILL.md에는 절차·규칙·게이트만 싣는다.
 
 ## 1. 목적
@@ -8,7 +8,7 @@
 어떤 스타일이든 디자인 품질의 바닥(floor)을 보장하고 사용자 취향(ceiling)으로 수렴하는 프로세스 스킬.
 스타일 = 사용자가 고르는 입력 변수. 품질 축·프로세스 = 불변. 스택 고정 없음.
 
-**Non-goals**: 완전 자동 생성 · 특정 스타일 레시피(→ `styles/` 플레이북) · 특정 프레임워크 코드 템플릿
+**Non-goals**: 완전 자동 생성 · 특정 스타일 레시피(→ `styles/` 플레이북) · 특정 프레임워크 코드 템플릿 · 웹 UI 외 매체(네이티브 앱·인쇄물 — v1 비범위)
 
 ## 2. 원인 모델 — 겨냥하는 4개 실패 층
 
@@ -38,7 +38,8 @@
 ### Phase 0. 발산 (L1·L2)
 - 진짜 다른 방향 2~4안 → AskUserQuestion(추천 1 + 프리뷰) → **사용자 선택**
 - Verbalized Sampling: 5안+확률 생성, 꼬리(낮은 확률) 우선 검토
-- **실물 레퍼런스 앵커**: 후보당 1~3개 필수. 사용자 제공 > 도메인 실물. 스타일 이름만인 후보 금지
+- **실물 레퍼런스 앵커**: 후보당 1개 필수. 사용자 제공 > 도메인 실물. 스타일 이름만인 후보 금지
+- 효율: 심화 수집(2~3개)은 **선택된 방향만** Phase 1에서 — 탈락 후보에 딥마이닝 금지
 
 ### Phase 1. 계약 (L1·L2)
 - 고정 항목: 형용사 3 · 팔레트(밖 금지) · 타이포 페어 · 모션 어휘 · **월드 사전 ~10개** · 안티리스트
@@ -61,11 +62,24 @@
 - 같은 요청 반복 = **메커니즘 추가** (파라미터 조정 금지)
 - "유지하면서" = 변화를 별도 레이어로 격리
 - translation-log는 append-only 성장형 (시드는 n=1 출처 명시)
+- 검증 스코프는 변경 반경에 비례 — **풀 게이트는 Phase 5·주요 마일스톤에서만** (반복마다 전수 검사 금지)
 
 ### Phase 5. 수렴 (L4)
 - floor 게이트 전수 — 1건 실패 = 미완료
 - critique(위임 가능)에서 **오탐/브랜드 의도 구분** — 실결함만 채택
 - reduced-motion = 최종 연출 상태로 정지 · 성능 = 측정 먼저 · **되돌린 것 재적용 금지**
+- 마감 시 이번 프로젝트의 신규 감각어→기법 사례를 translation-log에 증류(append)
+
+### 단계별 산출물 (완료 검증 기준)
+
+| 단계 | 산출물 |
+|---|---|
+| P0 | 방향 후보 문서(후보별 레퍼런스 1) + 사용자 선택 기록 |
+| P1 | `DESIGN-CONTRACT.md` + 코드 토큰 파일 (1:1) |
+| P2 | 구조 맵(IA·씬 목록) + 저충실도 확인 스크린샷 |
+| P3 | 구현 + 씬별 스크린샷 |
+| P4 | 단위 커밋(디자인 결정 1 = 커밋 1) + 검증 아티팩트 |
+| P5 | 게이트 리포트(4축 통과표) + translation-log 신규 항목 |
 
 ## 5. 진입 분기
 
@@ -91,6 +105,19 @@
 └── styles/
     └── cinematic-scrolltelling.md   # 플레이북 1호
 ```
+
+### 발동 (트리거)
+
+- description이 유일한 발동 채널 (시작 시 name+description만 로드됨). 3인칭·구체 키워드·약간 pushy(스킬은 과소 발동 경향).
+- description 초안:
+  > Use when a product needs its visual design built or rebuilt end-to-end — choosing a design direction or style, setting up a brand identity or design system, or running a multi-step design build with quality gates. Orchestrates direction candidates → design contract → structure → surface → feedback loop → convergence gates. Triggers: design direction, brand identity, redesign from scratch, 디자인 방향, 브랜드 디자인, 리디자인, 디자인 시스템 세팅. Not for single-element tweaks or backend-only tasks.
+- **경합 규칙**: 단일 요소 수정·전술적 폴리시 = impeccable 직행. 방향 수립이 필요한 다단계 빌드 = design-director가 지휘하고 필요 단계에서 impeccable·frontend-design에 위임.
+
+### 점진 공개 (토큰 효율)
+
+- SKILL.md ≤ 150줄 — 파이프라인 골격 + 분기 + 게이트 요약만
+- `references/`는 해당 단계 진입 시에만 로드: P1→contract-template · P4→translation-log · P5→quality-gates
+- `styles/`는 선택된 플레이북 1개만 로드 · principles.md는 함정 의심 시에만
 
 **협업 원칙: 스킬은 단독으로 완결된다(기본 경로만으로 전 단계 수행 가능).
 외부 스킬·MCP는 선택적 강화 — 명확한 이점이 있는 조건에서만 사용하고, 없거나 실패해도 기본 경로로 진행.**
